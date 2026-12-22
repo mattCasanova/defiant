@@ -1,0 +1,11 @@
+[package]
+name = "defiant-math"
+description = "Defiant's math: colors, sizes and safe number conversions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

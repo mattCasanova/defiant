@@ -1,0 +1,28 @@
+too-many-lines-threshold = 60
+cognitive-complexity-threshold = 15
+too-many-arguments-threshold = 5
+
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-dbg-in-tests = true
+allow-print-in-tests = true
+
+disallowed-methods = [
+    { path = "slice::get_unchecked", reason = "an index is checked: use `get`" },
+    { path = "slice::get_unchecked_mut", reason = "an index is checked: use `get_mut`" },
+    { path = "str::get_unchecked", reason = "a range is checked: use `get`" },
+    { path = "str::get_unchecked_mut", reason = "a range is checked: use `get_mut`" },
+    { path = "core::hint::unreachable_unchecked", reason = "if it can be written it can be reached: return an error" },
+    { path = "std::process::exit", reason = "skips every destructor: return from `main`" },
+    { path = "std::process::abort", reason = "ends the program with nothing saved and nothing said: return an error" },
+    { path = "std::sync::PoisonError::into_inner", reason = "takes the value a panic left half-changed: handle the poisoned lock by name" },
+    { path = "std::time::Instant::now", reason = "panics in the browser: the host passes time in" },
+    { path = "std::time::SystemTime::now", reason = "panics in the browser: the host passes time in" },
+    { path = "std::thread::sleep", reason = "panics in the browser" },
+    { path = "std::thread::spawn", reason = "unsupported in the browser" },
+]
+
+avoid-breaking-exported-api = false
+max-include-file-size = 65536

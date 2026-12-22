@@ -1,0 +1,3 @@
+[build]
+target = "demo/index.html"
+dist = "dist"

@@ -1,0 +1,4 @@
+# Browser SIMD (D1: S1 checks the flag). On so it can be measured early, as Matt
+# asked. Needs a browser with WebAssembly SIMD: Chrome 91+, Firefox 89+, Safari 16.4+.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]
